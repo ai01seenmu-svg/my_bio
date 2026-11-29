@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ช่องทางการติดตาม | seenไม่ได้หวัง:IG,Tiktok,Facebook,YouTube</title>
     
     <!-- โหลด Tailwind CSS สำหรับตกแต่งหน้าเว็บแบบมินิมอล -->
@@ -19,23 +19,16 @@
     <style>
         body {
             font-family: 'Prompt', sans-serif;
-            background-color: #09090b;
-            margin: 0;
-            padding: 0;
+            background-color: #09090b; /* พื้นหลังสีดำเข้ม (Dark Mode) */
         }
-
-
         /* เลเยอร์ภาพพื้นหลังพร้อมเอฟเฟกต์ขอบบน 10% และขอบล่าง 10% จางๆ ตรงกลางชัด */
         .bg-character-layer {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100lvh;
+            inset: 0;
             z-index: -1;
             background-position: top center;
-            background-size: auto 100lvh;
-            background-repeat: repeat-x;
+            background-size: auto 100%; /* คงขนาดเดิมของรูปภาพไว้ไม่ยืดหรือหด */
+            background-repeat: repeat; /* ให้รูปภาพเรียงซ้ำเต็มพื้นที่ทุกขนาดหน้าจอ */
             /* ไล่ระดับความจาง: ขอบบน 0-10% จางลง, 10-90% ชัด 100%, ขอบล่าง 90-100% จางลง */
             -webkit-mask-image: linear-gradient(
                 to bottom,
@@ -157,7 +150,7 @@
         <div class="mt-8 pt-6 border-t border-zinc-800/80 flex justify-center">
             <button 
                 onclick="copyPageUrl()" 
-                class="inline-flex items-center gap-2 text-xs sm:text-sm text-zinc-300 hover:text-zinc-200 transition-colors py-2 px-4 rounded-full hover:bg-zinc-900/80 cursor-pointer"
+                class="inline-flex items-center gap-2 text-xs sm:text-sm text-zinc-900 hover:text-zinc-200 transition-colors py-2 px-4 rounded-full hover:bg-zinc-900/80 cursor-pointer"
             >
                 <i class="fa-solid fa-link"></i>
                 <span id="copy-btn-text">คัดลอกลิงก์หน้านี้</span>
@@ -167,7 +160,7 @@
     </main>
 
     <!-- ส่วนท้ายเครดิตเล็กๆ -->
-    <footer class="mt-6 text-center text-xs text-zinc-300">
+    <footer class="mt-6 text-center text-xs text-zinc-800">
         <p>© <span id="current-year"></span> <span id="footer-name"></span></p>
     </footer>
 
@@ -191,13 +184,19 @@
 
     <!-- สคริปต์สำหรับนำข้อมูลจาก CREATOR_CONFIG มาแสดงผล -->
     <script>
-        let lockedHeight = 0;
+        let defaultBgSize = null;
         document.addEventListener("DOMContentLoaded", () => {
             try {
-                // ตั้งค่ารูปภาพพื้นหลังและล็อกความสูงเป็นพิกเซลตายตัว ไม่ให้เด้งขยายตอนเลื่อนมือถือ
+                // ตั้งค่ารูปภาพพื้นหลัง
                 if (CREATOR_CONFIG.backgroundUrl) {
                     const bgLayer = document.getElementById("bg-layer");
                     bgLayer.style.backgroundImage = `url('${CREATOR_CONFIG.backgroundUrl}')`;
+
+                    const refImg = new Image();
+                    refImg.onload = () => {
+                        defaultBgSize = { width: refImg.naturalWidth, height: refImg.naturalHeight };
+                    };
+                    refImg.src = CREATOR_CONFIG.backgroundUrl;
                 }
 
                 // อัปเดตข้อมูลโปรไฟล์
@@ -262,12 +261,14 @@
             if (file) {
                 const imageUrl = URL.createObjectURL(file);
                 const bgLayer = document.getElementById("bg-layer");
-                const currentHeight = lockedHeight || Math.max(window.innerHeight, document.documentElement.clientHeight);
 
                 bgLayer.style.backgroundImage = `url('${imageUrl}')`;
                 bgLayer.style.backgroundPosition = "top center";
-                bgLayer.style.backgroundRepeat = "repeat-x";
-                bgLayer.style.backgroundSize = `auto ${Math.round(currentHeight * 1.1)}px`;
+                bgLayer.style.backgroundRepeat = "repeat";
+
+                if (defaultBgSize) {
+                    bgLayer.style.backgroundSize = `${defaultBgSize.width}px ${defaultBgSize.height}px`;
+                }
             }
         }
     </script>
