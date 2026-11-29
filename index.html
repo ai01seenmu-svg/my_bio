@@ -195,7 +195,7 @@
                 // ตั้งค่ารูปภาพพื้นหลังและล็อกความสูงเป็นพิกเซลตายตัว ไม่ให้เด้งขยายตอนเลื่อนมือถือ
                 if (CREATOR_CONFIG.backgroundUrl) {
                     const bgLayer = document.getElementById("bg-layer");
-                    lockedHeight = Math.max(window.innerHeight, document.documentElement.clientHeight);
+                    lockedHeight = Math.max(window.screen.height, window.innerHeight);
                     
                     bgLayer.style.height = `${lockedHeight}px`;
                     bgLayer.style.backgroundSize = `auto ${Math.round(lockedHeight * 1.1)}px`;
