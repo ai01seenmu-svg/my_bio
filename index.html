@@ -24,11 +24,14 @@
         /* เลเยอร์ภาพพื้นหลังพร้อมเอฟเฟกต์ขอบบน 10% และขอบล่าง 10% จางๆ ตรงกลางชัด */
         .bg-character-layer {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100lvh;
             z-index: -1;
             background-position: top center;
-            background-size: auto 100%; /* คงขนาดเดิมของรูปภาพไว้ไม่ยืดหรือหด */
-            background-repeat: repeat; /* ให้รูปภาพเรียงซ้ำเต็มพื้นที่ทุกขนาดหน้าจอ */
+            background-size: auto 100lvh;
+            background-repeat: repeat-x;
             /* ไล่ระดับความจาง: ขอบบน 0-10% จางลง, 10-90% ชัด 100%, ขอบล่าง 90-100% จางลง */
             -webkit-mask-image: linear-gradient(
                 to bottom,
@@ -190,6 +193,10 @@
                 // ตั้งค่ารูปภาพพื้นหลัง
                 if (CREATOR_CONFIG.backgroundUrl) {
                     const bgLayer = document.getElementById("bg-layer");
+                    const fixedHeight = Math.max(window.screen.height, window.innerHeight);
+
+                    bgLayer.style.height = `${fixedHeight}px`;
+                    bgLayer.style.backgroundSize = `auto ${fixedHeight}px`;
                     bgLayer.style.backgroundImage = `url('${CREATOR_CONFIG.backgroundUrl}')`;
 
                     const refImg = new Image();
