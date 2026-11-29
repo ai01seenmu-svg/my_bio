@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>ช่องทางการติดตาม | seenไม่ได้หวัง:IG,Tiktok,Facebook,YouTube</title>
     
     <!-- โหลด Tailwind CSS สำหรับตกแต่งหน้าเว็บแบบมินิมอล -->
@@ -197,7 +197,7 @@
                     const bgLayer = document.getElementById("bg-layer");
                     lockedHeight = Math.max(window.screen.height, window.innerHeight);
                     
-                    bgLayer.style.height = `${lockedHeight}px`;
+                    bgLayer.style.height = `${lockedHeight + 100}px`;
                     bgLayer.style.backgroundSize = `auto ${Math.round(lockedHeight * 1.1)}px`;
                     bgLayer.style.backgroundImage = `url('${CREATOR_CONFIG.backgroundUrl}')`;
                 }
