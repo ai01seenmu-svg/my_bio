@@ -26,7 +26,7 @@
             position: fixed;
             inset: 0;
             z-index: -1;
-            background-position: top center;
+            background-position: center 80%;
             background-size: auto; /* คงขนาดเดิมของรูปภาพไว้ไม่ยืดหรือหด */
             background-repeat: repeat; /* ให้รูปภาพเรียงซ้ำเต็มพื้นที่ทุกขนาดหน้าจอ */
             /* ไล่ระดับความจาง: ขอบบน 0-10% จางลง, 10-90% ชัด 100%, ขอบล่าง 90-100% จางลง */
@@ -97,7 +97,7 @@
                 {
                     platform: "Facebook",
                     handle: "seenไม่ได้หวัง",
-                    url: "https://www.facebook.com/seen.maidaiwang", // <-- ใส่ลิงก์ Facebook ที่นี่
+                    url: "https://www.facebook.com/seenmi.di.hwang", // <-- ใส่ลิงก์ Facebook ที่นี่
                     iconClass: "fa-brands fa-facebook",
                     iconColor: "text-blue-500",
                     bgHover: "hover:border-blue-500/40"
@@ -150,7 +150,7 @@
         <div class="mt-8 pt-6 border-t border-zinc-800/80 flex justify-center">
             <button 
                 onclick="copyPageUrl()" 
-                class="inline-flex items-center gap-2 text-xs sm:text-sm text-zinc-900 hover:text-zinc-200 transition-colors py-2 px-4 rounded-full hover:bg-zinc-900/80 cursor-pointer"
+                class="inline-flex items-center gap-2 text-xs sm:text-sm text-zinc-300 hover:text-zinc-200 transition-colors py-2 px-4 rounded-full hover:bg-zinc-900/80 cursor-pointer"
             >
                 <i class="fa-solid fa-link"></i>
                 <span id="copy-btn-text">คัดลอกลิงก์หน้านี้</span>
@@ -160,7 +160,7 @@
     </main>
 
     <!-- ส่วนท้ายเครดิตเล็กๆ -->
-    <footer class="mt-6 text-center text-xs text-zinc-800">
+    <footer class="mt-6 text-center text-xs text-zinc-300">
         <p>© <span id="current-year"></span> <span id="footer-name"></span></p>
     </footer>
 
