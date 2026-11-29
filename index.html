@@ -30,12 +30,12 @@
             position: fixed;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: -100px; /* ดึงเลเยอร์ภาพให้เลยลงไปคลุมพื้นที่แถบ URL ด้านล่างของ iPhone */
+            width: 100vw;
+            height: 100lvh;
             z-index: -1;
             background-position: top center;
-            background-size: auto 100%;
-            background-repeat: repeat-x; 
+            background-size: auto 100lvh;
+            background-repeat: repeat-x;
             /* ไล่ระดับความจาง: ขอบบน 0-10% จางลง, 10-90% ชัด 100%, ขอบล่าง 90-100% จางลง */
             -webkit-mask-image: linear-gradient(
                 to bottom,
@@ -197,10 +197,6 @@
                 // ตั้งค่ารูปภาพพื้นหลังและล็อกความสูงเป็นพิกเซลตายตัว ไม่ให้เด้งขยายตอนเลื่อนมือถือ
                 if (CREATOR_CONFIG.backgroundUrl) {
                     const bgLayer = document.getElementById("bg-layer");
-                    lockedHeight = Math.max(window.screen.height, window.innerHeight);
-                    
-                    bgLayer.style.height = `${lockedHeight + 100}px`;
-                    bgLayer.style.backgroundSize = `auto ${Math.round(lockedHeight * 1.1)}px`;
                     bgLayer.style.backgroundImage = `url('${CREATOR_CONFIG.backgroundUrl}')`;
                 }
 
