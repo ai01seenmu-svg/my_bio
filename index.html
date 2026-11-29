@@ -74,7 +74,7 @@
             // ใส่ลิงก์รูปโปรไฟล์ของคุณตรงนี้
             avatarUrl: "A3.PNG",
             // ใส่ชื่อไฟล์รูปพื้นหลัง (วางไฟล์รูปไว้ในโฟลเดอร์เดียวกับไฟล์เว็บนี้ หรือใส่ URL รูปภาพ)
-            backgroundUrl: "YE.jpg",
+            backgroundUrl: "yeshun.jpg",
 
             // 2. ลิงก์ช่องทางโซเชียลมีเดียทั้ง 4 ช่องทาง (นำลิงก์ของคุณมาวางแทนที่ # ได้เลย)
             links: [
@@ -184,11 +184,19 @@
 
     <!-- สคริปต์สำหรับนำข้อมูลจาก CREATOR_CONFIG มาแสดงผล -->
     <script>
+        let defaultBgSize = null;
         document.addEventListener("DOMContentLoaded", () => {
             try {
                 // ตั้งค่ารูปภาพพื้นหลัง
                 if (CREATOR_CONFIG.backgroundUrl) {
-                    document.getElementById("bg-layer").style.backgroundImage = `url('${CREATOR_CONFIG.backgroundUrl}')`;
+                    const bgLayer = document.getElementById("bg-layer");
+                    bgLayer.style.backgroundImage = `url('${CREATOR_CONFIG.backgroundUrl}')`;
+
+                    const refImg = new Image();
+                    refImg.onload = () => {
+                        defaultBgSize = { width: refImg.naturalWidth, height: refImg.naturalHeight };
+                    };
+                    refImg.src = CREATOR_CONFIG.backgroundUrl;
                 }
 
                 // อัปเดตข้อมูลโปรไฟล์
@@ -247,12 +255,20 @@
             }, 2500);
         }
 
-        // ฟังก์ชันสำหรับทดสอบเลือกรูปภาพจากเครื่องมาแสดงเป็นพื้นหลัง
+        // ฟังก์ชันสำหรับทดสอบเลือกรูปภาพจากเครื่องมาแสดงเป็นพื้นหลัง (คงขนาดและสไตล์เหมือนรูปเดิม)
         function previewBackground(event) {
             const file = event.target.files[0];
             if (file) {
                 const imageUrl = URL.createObjectURL(file);
-                document.getElementById("bg-layer").style.backgroundImage = `url('${imageUrl}')`;
+                const bgLayer = document.getElementById("bg-layer");
+
+                bgLayer.style.backgroundImage = `url('${imageUrl}')`;
+                bgLayer.style.backgroundPosition = "top center";
+                bgLayer.style.backgroundRepeat = "repeat";
+
+                if (defaultBgSize) {
+                    bgLayer.style.backgroundSize = `${defaultBgSize.width}px ${defaultBgSize.height}px`;
+                }
             }
         }
     </script>
